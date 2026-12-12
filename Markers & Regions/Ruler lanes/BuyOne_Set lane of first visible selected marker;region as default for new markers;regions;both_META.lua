@@ -9,34 +9,34 @@ REAPER: at least v5.962
 Extensions:
 Metapackage: true
 Provides: 	[main=main,midi_editor] .
-				. > BuyOne_Set lane of first visible selected marker as default for new markers.lua
-				. > BuyOne_Set lane of first visible selected region as default for new regions.lua
-				. > BuyOne_Set lane of first visible selected marker or region as default for new markers and regions.lua
-				. > BuyOne_Set lane of first visible selected marker as default for new markers exclusively.lua
-				. > BuyOne_Set lane of first visible selected region as default for new regions exclusively.lua
+			. > BuyOne_Set lane of first visible selected marker as default for new markers.lua
+			. > BuyOne_Set lane of first visible selected region as default for new regions.lua
+			. > BuyOne_Set lane of first visible selected marker or region as default for new markers and regions.lua
+			. > BuyOne_Set lane of first visible selected marker as default for new markers exclusively.lua
+			. > BuyOne_Set lane of first visible selected region as default for new regions exclusively.lua
 About:	If this script file name is suffixed with META, 
-			when executed it will automatically spawn 
-			all individual scripts included in the package 
-			into the directory of the META script and will 
-			import them into the Action list from that directory.
+		when executed it will automatically spawn 
+		all individual scripts included in the package 
+		into the directory of the META script and will 
+		import them into the Action list from that directory.
 
-			If there's no META suffix in this script file name 
-			it will perfom the operation indicated in its name.
+		If there's no META suffix in this script file name 
+		it will perfom the operation indicated in its name.
 
-			If the lane of the selected marker/region is already
-			default for both, scripts which set default exclusively
-			make a visible lane immediately preceding the target 
-			lane, the default for other type of objects. If the 
-			target lane is the tompost the default for other type 
-			of objects is moved to a visible lane immediately 
-			following the target lane. If the target lane is the
-			only one visible, the same logic is applied to moving
-			the default for other type of objects to hidden lanes
-			when confirmed by the user. If the target lane is the
-			only one visible and is the bottommost, the default 
-			for other type of objects is moved to a hidden lane 
-			immediately preceding the target lane when confirmed 
-			by the user
+		If the lane of the selected marker/region is already
+		default for both, scripts which set default exclusively
+		make a visible lane immediately preceding the target 
+		lane, the default for other type of objects. If the 
+		target lane is the tompost the default for other type 
+		of objects is moved to a visible lane immediately 
+		following the target lane. If the target lane is the
+		only one visible, the same logic is applied to moving
+		the default for other type of objects to hidden lanes
+		when confirmed by the user. If the target lane is the
+		only one visible and is the bottommost, the default 
+		for other type of objects is moved to a hidden lane 
+		immediately preceding the target lane when confirmed 
+		by the user.
 ]]
 
 
