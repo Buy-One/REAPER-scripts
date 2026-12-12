@@ -319,7 +319,7 @@ local lane_count = 0
 	else
 	r.PreventUIRefresh(1)
 	local index = r.AddProjectMarker(0, false, 0, 0, '', 0xFFFF) -- isrgn false, pos 0, rgnend 0, wantidx 0xFFFF, to be able to easily find it for deletion // insert temp marker
---	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
+--	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, AND IF THERE'S SUCH MARKER, THIS IS WHAT WILL BE DELETED IN THE END AND NOT THE TEMP ONE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
 --[-[ -- locate the temp marker
 	local i, obj = 0
 		repeat
@@ -333,7 +333,6 @@ local lane_count = 0
 	r.SetRegionOrMarkerInfo_Value(0, obj, 'B_HIDDEN', 1) -- hide, although not strictly necessary thanks to PreventUIRefresh()
 	local parm = 'I_LANENUMBER'
 	local lane_idx_init = r.GetRegionOrMarkerInfo_Value(0, obj, parm)
-	local lane_count
 		for i=100,0,-1 do -- the max lane count was increased to 48 in build 7.78, so 100 it's a bit much
 		r.SetRegionOrMarkerInfo_Value(0, obj, parm, i)
 		local lane_idx = r.GetRegionOrMarkerInfo_Value(0, obj, parm)
@@ -355,7 +354,6 @@ local lane_count = 0
 	end
 
 local t = {}
-t.count = lane_count
 	for i=0, lane_count-1 do
 		if want_visible and r.GetSetProjectInfo(0, 'RULER_LANE_HIDDEN:'..i, 0, false) == 0 -- is_set false
 		or not want_visible
@@ -363,6 +361,8 @@ t.count = lane_count
 		t[#t+1] = i
 		end
 	end
+	
+t.count = lane_count
 
 return t
 
