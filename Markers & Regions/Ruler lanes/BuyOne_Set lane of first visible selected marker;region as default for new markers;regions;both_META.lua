@@ -319,8 +319,8 @@ local lane_count = 0
 	else
 	r.PreventUIRefresh(1)
 	local index = r.AddProjectMarker(0, false, 0, 0, '', 0xFFFF) -- isrgn false, pos 0, rgnend 0, wantidx 0xFFFF, to be able to easily find it for deletion // insert temp marker
-	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
---[[
+--	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
+--[-[ -- locate the temp marker
 	local i, obj = 0
 		repeat
 		local retval, isrgn, pos, rgnend, name, vis_idx = r.EnumProjectMarkers(i)
@@ -355,7 +355,7 @@ local lane_count = 0
 	end
 
 local t = {}
-t.count = lane_count -- if storing indices in a non-sequencial array, i.e. t[i] = '', store lane count here to prevent false positive in available lanes evaluation with next(t) when there're no lanes as would be the case if it were stored after lane storage
+t.count = lane_count
 	for i=0, lane_count-1 do
 		if want_visible and r.GetSetProjectInfo(0, 'RULER_LANE_HIDDEN:'..i, 0, false) == 0 -- is_set false
 		or not want_visible
