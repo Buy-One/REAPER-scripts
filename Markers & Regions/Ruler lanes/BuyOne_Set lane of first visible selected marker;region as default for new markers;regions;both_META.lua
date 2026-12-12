@@ -202,37 +202,6 @@ r.MB([[The script name has been changed]]..br..Rep(7)..[[which renders it inoper
 Rep(20)..[[or reinstall it.]], 'ERROR', 0)
 
 end
--- USE:
---[[
-local keyword = Invalid_Script_Name3(scr_name, 'right', 'left', 'up', 'down')
-	if not keyword then r.defer(no_undo) end
-
-	if keyword == 'right' then
-	-- DO STUFF
-	elseif keyword == 'left' then
-	-- DO STUFF
-	-- ETC.
-	end
-
--- OR
-	if not Invalid_Script_Name(scr_name, 'right', 'left', 'up', 'down') then
-	return r.defer(no_undo) end
-
-	if scr_name:match('right') then
-	-- DO STUFF
-	elseif scr_name:match('left') then
-	-- DO STUFF
-	-- ETC.
-	end
-
--- OR, if not all keywords are expected to occur in the same script name
--- run the function several times inline with OR operator, i.e.
-
-	if not Invalid_Script_Name(scr_name, 'marker', 'right', 'left')
-	or not Invalid_Script_Name(scr_name, 'region', 'right', 'left')
-	then etc...
-
-]]
 
 
 function Parse_Script_Name(scr_name, t)
@@ -409,20 +378,11 @@ local is_new_value, fullpath_init, sect_ID, cmd_ID, mode, resol, val, contextstr
 local fullpath = debug.getinfo(1,'S').source:match('^@?(.+)') -- if the script is run via dofile(), loadfile() or require() from installer script or a host script the above function will return installer/host script path which is irrelevant for this script
 local scr_name = fullpath_init:match('.+[\\/].-_(.+)%.%w+') -- without path, scripter name and file ext // for cases where META script itself does display menu when executed // fullpath_init insures that if the script functionality depends on its name the script doesn't run when executed via dofile() or loadfile() from the installer script because get_action_context() returns path to the installer script as fullpath_init, in fact fits both cases, i.e. META script with and without menu
 
---[[--------- UNCOMMMENT IN CLEAN VERSION
 	-- doesn't run in non-META scripts
-	-- !!! IF THE META SCRIPT IS ITSELF FUNCTIONAL (INCLUDES MENU) THE 'if ... then ... end' STATEMENT IS UNNECESSARY
-	if not META_Spawn_Scripts(fullpath, fullpath_init, 'my_Set lane of visible selected marker;region as default for new markers;regions;both_META.lua', names_t) -- CHANGE SCR NAME IN THE CLEAN VERSION to 'BuyOne_Set lane of visible selected marker;region as default for new markers;regions;both_META.lua', names_t is optional only if constructed outside of the function, otherwise names are collected from the list in the header
+	if not META_Spawn_Scripts(fullpath, fullpath_init, 'BuyOne_Set lane of visible selected marker;region as default for new markers;regions;both_META.lua', names_t) -- names_t is optional only if constructed outside of the function, otherwise names are collected from the list in the header
 	then return r.defer(no_undo) end -- abort if META script but continue if not
---]]
 
-	-- to be used in functional META scripts (with menu)
-	-- FOR HOW TO USE META SCRIPT AS A MENU SCRIPT SEE
-	-- (Un)Collapse envelope lanes v2_META.lua
-	if scr_name:lower():match('^script updater and installer') -- whether this script is run via installer script in which case get_action_context() returns the installer script path, exit so the META script doesn't run during installation
-	then return r.defer(no_undo) end
-
---[-[--------------- NAME TESTING
+--[[--------------- NAME TESTING
 local t = {
 'lane selected marker for new markers',
 'lane selected region for new regions',
