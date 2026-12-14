@@ -2,8 +2,9 @@
 ReaScript name: BuyOne_Save, recall or hide Ruler lanes visibility sets_META.lua (25 scripts)
 Author: BuyOne
 Website: https://forum.cockos.com/member.php?u=134058 or https://github.com/Buy-One/REAPER-scripts/issues
-Version: 1.2
-Changelog:	1.2 #Added a set of scripts and an option to the menu script 
+Version: 1.3
+Changelog:	1.3 #Made lane counting more reliable
+			1.2 #Added a set of scripts and an option to the menu script 
 				to recall ruler lane set without hiding all other ruler lanes
 				#Added a set of scripts and menu items to hide ruler lane sets
 				#Changed logic of menu items display depending on visibility of lanes in a set
@@ -536,8 +537,6 @@ end
 
 
 
-
-
 function Get_Ruler_Lane_Count() -- used inside Load_Or_Hide_Lane_Set()
 -- since as of build 7.65 lane count isn't accessible via API
 -- the function uses a hack of creating a temp marker
@@ -560,7 +559,17 @@ function Get_Ruler_Lane_Count() -- used inside Load_Or_Hide_Lane_Set()
 	else
 	r.PreventUIRefresh(1)
 	local index = r.AddProjectMarker(0, false, 0, 0, '', 0xFFFF) -- isrgn false, pos 0, rgnend 0, wantidx 0xFFFF, to be able to easily find it for deletion // insert temp marker
-	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty
+--	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, AND IF THERE'S SUCH MARKER, THIS IS WHAT WILL BE DELETED IN THE END AND NOT THE TEMP ONE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
+--[-[ -- locate the temp marker
+	local i, obj = 0
+		repeat
+		local retval, isrgn, pos, rgnend, name, vis_idx = r.EnumProjectMarkers(i)
+			if retval > 0 and vis_idx == 0xFFFF then
+			obj = r.GetRegionOrMarker(0, i, '') -- requires timeline index, not the displayed one
+			break end
+		i=i+1
+		until retval == 0
+--]]
 	r.SetRegionOrMarkerInfo_Value(0, obj, 'B_HIDDEN', 1) -- hide, although not strictly necessary thanks to PreventUIRefresh()
 	local parm = 'I_LANENUMBER'
 	local lane_idx_init = r.GetRegionOrMarkerInfo_Value(0, obj, parm)
@@ -586,6 +595,7 @@ function Get_Ruler_Lane_Count() -- used inside Load_Or_Hide_Lane_Set()
 	end
 
 end
+
 
 
 
