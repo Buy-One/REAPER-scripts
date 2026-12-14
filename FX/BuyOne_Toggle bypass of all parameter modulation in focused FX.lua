@@ -9,15 +9,15 @@ REAPER: at least v5.962
 Extensions: SWS/S&M recommeded, not mandatory
 Provides: [main=main,midi_editor] .
 About: 	Toggle direction is determined by the presence
-			of at least one unbypassed parameter modulation
-			link. If found, parameter modulation is bypassed
-			otherwise - unbypassed. When bypassing, the script
-			respects parameter modulation links already bypassed 
-			(whose existence is only possible with manual
-			bypassing, because the script bypasses all links
-			at once) so that when unbypassing, these remain bypassed.
+		of at least one unbypassed parameter modulation
+		link. If found, parameter modulation is bypassed
+		otherwise - unbypassed. When bypassing, the script
+		respects parameter modulation links already bypassed 
+		(whose existence is only possible with manual
+		bypassing, because the script bypasses all links
+		at once) so that when unbypassing, these remain bypassed.
 
---]]
+]]
 
 
 -----------------------------------------------------------------------------
