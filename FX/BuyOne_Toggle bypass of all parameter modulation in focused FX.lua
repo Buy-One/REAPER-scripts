@@ -36,6 +36,10 @@ About: 	Toggle direction is determined by the presence
 -- is reloaded, so in order to prevent this issue across all
 -- project sessions modulated parameter has to have an enabled
 -- envelope.
+-- This however won't work for input / Moniroting FX because
+-- they cannot have envelopes.
+-- This however won't work for input / Moniroting FX because
+-- they cannot have envelopes.
 
 -- If this setting is enabled, when bypassing parameter modulation
 -- the script will create an envelope for each modulated
@@ -404,8 +408,14 @@ function Toggle_Parameter_Modul_All_Parameters(obj, fx_idx)
 -- unless the control has or had an envelope even if it was deleted,
 -- if an envelope was deleted the param modulation link is only protected
 -- for the duration of project session, i.e. after project reload the bug returns,
--- same applies to a track template,
--- if current the envelope is deleted, the bypassed param link is cleared as well
+-- same applies to a track template;
+-- the workaround with envelopes doesn't work for input / Monitoring FX
+-- because these cannot have envelopes;
+-- if existing envelope is deleted from the ECP or with action 
+-- 'Envelope: Clear or remove envelope', the bypassed param link is cleared as well,
+-- HOWEVER this doesn't happen with the workaround, the bypassed link isn't cleared
+-- when creating and immediately deleting a guard envelope before unbypassing it 
+-- while KEEP_GUARD_ENVELOPES setting is false
 -- bug report https://forum.cockos.com/showthread.php?t=313470
 
 	local function create_guard_envelopes(obj, fx_idx, fx_chunk, parm_idx)
