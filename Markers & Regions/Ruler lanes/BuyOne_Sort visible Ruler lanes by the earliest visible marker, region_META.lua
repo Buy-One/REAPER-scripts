@@ -2,8 +2,9 @@
 ReaScript name: BuyOne_Sort visible Ruler lanes by the earliest visible marker, region_META.lua (2 scripts)
 Author: BuyOne
 Website: https://forum.cockos.com/member.php?u=134058 or https://github.com/Buy-One/REAPER-scripts/issues
-Version: 1.1
-Changelog: #Fixed script name in the function which spawns individual script
+Version: 1.2
+Changelog: 	1.2 #Made lane counting more reliable
+			1.1 #Fixed script name in the function which spawns individual script
 Licence: WTFPL
 REAPER: at least v7.62
 Provides: 	[main=main,midi_editor] .
@@ -260,7 +261,17 @@ function Get_Ruler_Lane_Count()
 
 r.PreventUIRefresh(1)
 local index = r.AddProjectMarker(0, false, 0, 0, '', 0xFFFF) -- isrgn false, pos 0, rgnend 0, wantidx 0xFFFF, to be able to easily find it for deletion // insert temp marker
-local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty
+--	local obj = r.GetRegionOrMarker(0, 0, '') -- index 0, guidStr empty // the function requires timeline index BUT INSERTING THE TEMP MARKER AT POS 0 MAY NOT NECESSARILY MAKE IT THE VERY FIRST IN THE PROJECT IF THERE'S ANOTHER OBJECT ON THE LANE ABOVE, AND IF THERE'S SUCH MARKER, THIS IS WHAT WILL BE DELETED IN THE END AND NOT THE TEMP ONE, SO A SAFER WAY IS LOOKING FOR IT IN THE LOOP BELOW
+--[-[ -- locate the temp marker
+	local i, obj = 0
+		repeat
+		local retval, isrgn, pos, rgnend, name, vis_idx = r.EnumProjectMarkers(i)
+			if retval > 0 and vis_idx == 0xFFFF then
+			obj = r.GetRegionOrMarker(0, i, '') -- requires timeline index, not the displayed one
+			break end
+		i=i+1
+		until retval == 0
+--]]
 r.SetRegionOrMarkerInfo_Value(0, obj, 'B_HIDDEN', 1) -- hide, although not strictly necessary thanks to PreventUIRefresh()
 local lane_idx_init = r.GetRegionOrMarkerInfo_Value(0, obj, 'I_LANENUMBER')
 local lane_count
@@ -284,6 +295,7 @@ r.PreventUIRefresh(-1)
 return (lane_count or lane_idx_init)+1 -- +1 because lane index returned by GetRegionOrMarkerInfo_Value is 0-based
 
 end
+
 
 
 
